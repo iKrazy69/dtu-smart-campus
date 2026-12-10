@@ -15,10 +15,11 @@ A multi-role web platform for booking shared university resources (classrooms, s
 | 4 – Resources, categories, schedules, blocks, policies | Done |
 | 5 – Availability and booking engine | Done |
 | 7 – Waitlist, QR check-in, notifications, analytics, audit log | Done (built before 6) |
-| 6 – React frontend | Next |
-| 8–11 – Hardening, Docker/CI, deployment, load test | Not started |
+| 6 – React frontend (all pages, three roles) | Done |
+| 8 – Security hardening and full test pass | Next |
+| 9–11 – Docker/CI, deployment, load test | Not started |
 
-There is no frontend yet. The API can be explored at `http://localhost:8000/docs` once the backend is running.
+The web app runs at `http://localhost:5173` and the API docs at `http://localhost:8000/docs` (see [Phase 6 notes](docs/learning/phase-6.md) for the three commands).
 
 ## What already works
 
@@ -73,4 +74,4 @@ uv run pytest
 
 - [Project overview and architecture](docs/00-overview.md)
 - [Database design and ER diagram](docs/database.md)
-- Learning notes: [Phase 1](docs/learning/phase-1.md) · [Phase 2](docs/learning/phase-2.md) · [Phase 3](docs/learning/phase-3.md) · [Phase 4](docs/learning/phase-4.md) · [Phase 5](docs/learning/phase-5.md) · [Phase 7](docs/learning/phase-7.md)
+- Learning notes: [Phase 1](docs/learning/phase-1.md) · [Phase 2](docs/learning/phase-2.md) · [Phase 3](docs/learning/phase-3.md) · [Phase 4](docs/learning/phase-4.md) · [Phase 5](docs/learning/phase-5.md) · [Phase 6](docs/learning/phase-6.md) · [Phase 7](docs/learning/phase-7.md)

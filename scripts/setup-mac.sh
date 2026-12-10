@@ -4,8 +4,9 @@
 #
 #   bash scripts/setup-mac.sh
 #
-# Does the same as sections 1 and 2 of docs/learning/phase-1.md, then runs the
-# tests. Output is also saved to setup-mac.log in the project folder.
+# Installs PostgreSQL 17, Redis and Node 22, prepares the database, the backend
+# and the frontend, then runs both test suites. Output is also saved to
+# setup-mac.log in the project folder.
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 LOG="$ROOT/setup-mac.log"
@@ -16,9 +17,9 @@ step() { printf '\n\033[36m==> %s\033[0m\n' "$1"; }
 fail() { printf '\n\033[31mSETUP FAILED: %s\033[0m\n' "$1"; exit 1; }
 
 main() {
-    step "Installing PostgreSQL 17 and Redis with Homebrew (skipped if already installed)"
+    step "Installing PostgreSQL 17, Redis and Node 22 with Homebrew (skipped if already installed)"
     command -v brew >/dev/null || fail "Homebrew not found"
-    for formula in postgresql@17 redis; do
+    for formula in postgresql@17 redis node@22; do
         if brew list --versions "$formula" >/dev/null 2>&1; then
             echo "$formula already installed"
         else
@@ -87,12 +88,22 @@ main() {
     step "Adding demo data"
     uv run python -m app.seed || fail "seeding failed"
 
-    step "Running the tests"
-    uv run pytest || fail "some tests failed (see above)"
+    step "Running the backend tests"
+    uv run pytest || fail "some backend tests failed (see above)"
+
+    cd "$ROOT/frontend" || fail "frontend folder not found"
+    step "Installing frontend packages (npm ci)"
+    npm ci || fail "npm ci failed"
+
+    step "Running the frontend tests"
+    npm test || fail "some frontend tests failed (see above)"
 
     printf '\n\033[32mSETUP OK\033[0m\n'
-    echo "Start the API:  cd backend  then  uv run uvicorn app.main:app --reload"
-    echo "Then open http://localhost:8000/docs"
+    echo "Run the app (see docs/learning/phase-6.md):"
+    echo "  terminal 1: cd backend   then  uv run uvicorn app.main:app --reload"
+    echo "  terminal 2: cd backend   then  uv run celery -A app.tasks.celery_app worker -B --loglevel=info"
+    echo "  terminal 3: cd frontend  then  npm run dev"
+    echo "Then open http://localhost:5173"
 }
 
 main 2>&1 | tee "$LOG"
