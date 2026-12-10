@@ -17,6 +17,9 @@ os.environ["CELERY_TASK_ALWAYS_EAGER"] = "true"
 os.environ["COOKIE_SECURE"] = "false"
 os.environ["RATE_LIMIT_ENABLED"] = "true"
 os.environ["LOGIN_RATE_LIMIT"] = "10"
+# Cheap password hashing in tests only (production uses the strong defaults).
+os.environ["PASSWORD_HASH_TIME_COST"] = "1"
+os.environ["PASSWORD_HASH_MEMORY_KIB"] = "1024"
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402

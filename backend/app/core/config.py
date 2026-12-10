@@ -29,6 +29,11 @@ class Settings(BaseSettings):
     celery_broker_url: str = "redis://localhost:6379/1"
     celery_task_always_eager: bool = False
 
+    # Argon2 cost. The defaults follow argon2-cffi's recommended profile;
+    # the test suite lowers them so hashing thousands of passwords stays fast.
+    password_hash_time_cost: int = 3
+    password_hash_memory_kib: int = 65536
+
     jwt_secret: str = DEV_JWT_SECRET
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15

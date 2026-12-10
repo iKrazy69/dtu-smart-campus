@@ -19,7 +19,11 @@ from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatc
 
 from app.core.config import get_settings
 
-_hasher = PasswordHasher()
+_settings = get_settings()
+_hasher = PasswordHasher(
+    time_cost=_settings.password_hash_time_cost,
+    memory_cost=_settings.password_hash_memory_kib,
+)
 
 # Used to spend the same time on "unknown email" as on "wrong password", so an
 # attacker cannot tell from the response time which emails have accounts.

@@ -112,3 +112,11 @@ def assign_manager(db: Session, resource: Resource, manager: User) -> None:
         ResourceManager(resource_id=resource.id, user_id=manager.id, tenant_id=resource.tenant_id)
     )
     db.commit()
+
+
+def token_headers(user: User) -> dict[str, str]:
+    """An access token made directly, without calling /auth/login (no rate limit)."""
+    from app.core.security import create_access_token
+
+    token = create_access_token(user.id, user.tenant_id, user.role.name)
+    return {"Authorization": f"Bearer {token}"}
