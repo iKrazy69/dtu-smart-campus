@@ -1,0 +1,75 @@
+"""Helpers that create test data with sensible defaults."""
+
+import uuid
+from datetime import time
+
+from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
+
+from app.core.permissions import RoleId
+from app.core.security import hash_password
+from app.models import Resource, ResourceCategory, Tenant, User
+from app.services.tenants import create_tenant
+
+DEFAULT_PASSWORD = "Correct-Horse-42"
+
+ROLE_IDS = {"student": RoleId.STUDENT, "manager": RoleId.MANAGER, "admin": RoleId.ADMIN}
+
+
+def make_tenant(db: Session, slug: str | None = None, **kwargs: object) -> Tenant:
+    slug = slug or f"uni-{uuid.uuid4().hex[:8]}"
+    tenant = create_tenant(db, name=kwargs.pop("name", slug.upper()), slug=slug, **kwargs)
+    db.commit()
+    return tenant
+
+
+def make_user(
+    db: Session,
+    tenant: Tenant,
+    role: str = "student",
+    email: str | None = None,
+    password: str = DEFAULT_PASSWORD,
+    is_active: bool = True,
+) -> User:
+    user = User(
+        tenant_id=tenant.id,
+        role_id=ROLE_IDS[role],
+        email=email or f"{role}-{uuid.uuid4().hex[:8]}@example.com",
+        full_name=f"Test {role.title()}",
+        password_hash=hash_password(password),
+        is_active=is_active,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    return user
+
+
+def make_resource(db: Session, tenant: Tenant, name: str | None = None) -> Resource:
+    category = ResourceCategory(tenant_id=tenant.id, name=f"Category {uuid.uuid4().hex[:6]}")
+    db.add(category)
+    db.flush()
+    resource = Resource(
+        tenant_id=tenant.id,
+        category_id=category.id,
+        name=name or f"Room {uuid.uuid4().hex[:6]}",
+        capacity=30,
+        opening_time=time(8, 0),
+        closing_time=time(20, 0),
+    )
+    db.add(resource)
+    db.commit()
+    return resource
+
+
+def login(client: TestClient, tenant: Tenant, user: User, password: str = DEFAULT_PASSWORD):
+    return client.post(
+        "/api/v1/auth/login",
+        json={"tenant_slug": tenant.slug, "email": user.email, "password": password},
+    )
+
+
+def auth_headers(client: TestClient, tenant: Tenant, user: User) -> dict[str, str]:
+    response = login(client, tenant, user)
+    assert response.status_code == 200, response.text
+    return {"Authorization": f"Bearer {response.json()['access_token']}"}
