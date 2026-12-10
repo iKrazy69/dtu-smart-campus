@@ -1,0 +1,56 @@
+# Production overrides, used together with docker-compose.yml:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Differences from the local setup:
+# - HTTPS through Caddy on ports 80/443; nothing else is published.
+# - ENVIRONMENT=production: the app refuses to start without a strong JWT_SECRET
+#   and with non-secure cookies.
+# - DOMAIN, JWT_SECRET and POSTGRES_PASSWORD must be set in .env (compose stops
+#   with an error message if one is missing).
+
+x-prod-env: &prod-env
+  ENVIRONMENT: production
+  COOKIE_SECURE: "true"
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+  CORS_ORIGINS: https://${DOMAIN:?Set DOMAIN in .env}
+  FRONTEND_URL: https://${DOMAIN}
+  DOCS_ENABLED: ${DOCS_ENABLED:-true}
+  LOG_LEVEL: INFO
+
+services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+  migrate:
+    environment: *prod-env
+
+  backend:
+    environment: *prod-env
+
+  worker:
+    environment: *prod-env
+
+  frontend:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

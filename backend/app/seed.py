@@ -5,10 +5,16 @@
 Creates two demo universities (to show tenant isolation) with users,
 categories, resources, opening hours, and a few weeks of past and upcoming
 bookings so the dashboards have something to show. Everything here is made-up
-demo data; none of it is real DTU data. Refuses to run when ENVIRONMENT=production.
+demo data; none of it is real DTU data.
+
+In production it refuses to run unless you pass --allow-production (for a
+public demo site). Then admin and manager accounts get random passwords that
+are printed once, so nobody can log in as an admin with a published password.
+Student accounts keep the demo password so visitors can try the app.
 """
 
 import random
+import secrets
 import sys
 import uuid
 from datetime import UTC, date, datetime, time, timedelta
@@ -140,9 +146,11 @@ PURPOSES = [
 ]
 
 
-def _ensure_users(db, tenant: Tenant, domain: str) -> dict[str, User]:
+def _ensure_users(db, tenant: Tenant, domain: str, production: bool) -> dict[str, User]:
     users = {}
     for local_part, full_name, role_id, password in DEMO_USERS:
+        if production and role_id != RoleId.STUDENT:
+            password = secrets.token_urlsafe(12)
         email = f"{local_part}@{domain}"
         user = db.scalars(
             select(User).where(User.tenant_id == tenant.id, User.email == email)
@@ -279,9 +287,10 @@ def _seed_bookings(db, tenant: Tenant, users: dict[str, User], resources: list[R
     print(f"  {count} demo bookings")
 
 
-def run() -> None:
-    if get_settings().is_production:
-        sys.exit("Refusing to seed demo data in production.")
+def run(allow_production: bool = False) -> None:
+    production = get_settings().is_production
+    if production and not allow_production:
+        sys.exit("Refusing to seed demo data in production (--allow-production for a demo site).")
 
     with SessionLocal() as db:
         for index, spec in enumerate(DEMO_TENANTS):
@@ -291,7 +300,7 @@ def run() -> None:
                 print(f"Created tenant {spec['slug']}")
             else:
                 print(f"Tenant {spec['slug']} already exists")
-            users = _ensure_users(db, tenant, spec["email_domain"])
+            users = _ensure_users(db, tenant, spec["email_domain"], production)
             resources = _seed_resources(db, tenant, users, small=index > 0)
             if resources:
                 _seed_bookings(db, tenant, users, resources)
@@ -300,4 +309,4 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    run(allow_production="--allow-production" in sys.argv[1:])

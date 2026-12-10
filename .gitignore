@@ -32,3 +32,6 @@ coverage/
 
 # Celery beat local state
 celerybeat-schedule*
+
+# Database backups on the server
+backups/
