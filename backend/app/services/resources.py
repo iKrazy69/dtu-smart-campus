@@ -27,6 +27,7 @@ from app.services.scope import (
     managed_resource_ids,
     require_can_manage,
 )
+from app.utils.search import ESCAPE, contains_pattern
 from app.utils.time import to_utc, utcnow
 
 # ---------------------------------------------------------------- categories
@@ -165,12 +166,12 @@ def list_resources(
     if min_capacity:
         query = query.where(Resource.capacity >= min_capacity)
     if search:
-        pattern = f"%{search.lower()}%"
+        pattern = contains_pattern(search)
         query = query.where(
             or_(
-                func.lower(Resource.name).like(pattern),
-                func.lower(func.coalesce(Resource.building, "")).like(pattern),
-                func.lower(func.coalesce(Resource.location, "")).like(pattern),
+                func.lower(Resource.name).like(pattern, escape=ESCAPE),
+                func.lower(func.coalesce(Resource.building, "")).like(pattern, escape=ESCAPE),
+                func.lower(func.coalesce(Resource.location, "")).like(pattern, escape=ESCAPE),
             )
         )
     total = db.scalar(select(func.count()).select_from(query.subquery())) or 0

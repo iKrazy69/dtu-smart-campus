@@ -119,7 +119,12 @@ def manual_checkin(
     db: Session, *, user: User, booking_id: uuid.UUID, ip: str
 ) -> tuple[Booking, CheckIn]:
     booking = db.get(Booking, booking_id)
-    if booking is None or booking.tenant_id != user.tenant_id:
+    # Like every other booking endpoint: bookings you cannot manage look missing.
+    if (
+        booking is None
+        or booking.tenant_id != user.tenant_id
+        or not can_manage(db, user, booking.resource_id)
+    ):
         raise NotFound("Booking not found")
     return booking, _check_in(db, user, booking, "manual", ip)
 

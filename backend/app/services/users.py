@@ -12,6 +12,7 @@ from app.core.security import hash_password, verify_password
 from app.models import ResourceManager, User
 from app.services import audit
 from app.services.auth import normalise_email, revoke_all_for_user
+from app.utils.search import ESCAPE, contains_pattern
 
 ROLE_IDS = {"student": RoleId.STUDENT, "manager": RoleId.MANAGER, "admin": RoleId.ADMIN}
 
@@ -41,8 +42,13 @@ def list_users(
     if is_active is not None:
         query = query.where(User.is_active == is_active)
     if search:
-        pattern = f"%{search.lower()}%"
-        query = query.where(or_(User.email.like(pattern), func.lower(User.full_name).like(pattern)))
+        pattern = contains_pattern(search)
+        query = query.where(
+            or_(
+                User.email.like(pattern, escape=ESCAPE),
+                func.lower(User.full_name).like(pattern, escape=ESCAPE),
+            )
+        )
     total = db.scalar(select(func.count()).select_from(query.subquery())) or 0
     rows = db.scalars(query.order_by(User.created_at.desc(), User.id).limit(limit).offset(offset))
     return list(rows.unique()), total

@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
     frontend_url: str = "http://localhost:5173"
     max_request_body_bytes: int = 1_048_576
+    # Interactive API docs at /docs. Handy in development; can be switched off.
+    docs_enabled: bool = True
 
     rate_limit_enabled: bool = True
     login_rate_limit: int = 10

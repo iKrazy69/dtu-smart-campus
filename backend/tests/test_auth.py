@@ -359,7 +359,11 @@ def test_logout_requires_csrf(client, tenant, db):
 # ---------- rate limiting ----------
 
 
-def test_login_is_rate_limited(client, tenant, db):
+def test_login_is_rate_limited(client, tenant, db, monkeypatch):
+    import app.core.rate_limit as rate_limit
+
+    # Freeze the clock so all attempts fall in the same one-minute window.
+    monkeypatch.setattr(rate_limit, "_now", lambda: 1_800_000_000.0)
     user = make_user(db, tenant)
     limit = get_settings().login_rate_limit
     for _ in range(limit):

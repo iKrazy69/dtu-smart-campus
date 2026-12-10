@@ -22,9 +22,14 @@ logger = logging.getLogger(__name__)
 
 
 def _init_sentry(dsn: str, environment: str) -> None:
+    """Error monitoring. No user identity, cookies or request bodies are sent to Sentry."""
     import sentry_sdk
 
-    sentry_sdk.init(dsn=dsn, environment=environment, send_default_pii=False)
+    sentry_sdk.init(
+        dsn=dsn,
+        environment=environment,
+        data_collection={"user_info": False, "http_bodies": [], "cookies": {"mode": "off"}},
+    )
 
 
 @asynccontextmanager
@@ -47,9 +52,9 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version="0.1.0",
         lifespan=lifespan,
-        docs_url="/docs",
+        docs_url="/docs" if settings.docs_enabled else None,
         redoc_url=None,
-        openapi_url="/api/v1/openapi.json",
+        openapi_url="/api/v1/openapi.json" if settings.docs_enabled else None,
         max_body_size=settings.max_request_body_bytes,
     )
 

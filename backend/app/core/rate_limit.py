@@ -19,10 +19,13 @@ from app.core.redis import get_redis
 
 logger = logging.getLogger(__name__)
 
+# The clock, as a module attribute so tests can freeze it inside one window.
+_now = time.time
+
 
 def hit(key: str, limit: int, window_seconds: int) -> tuple[bool, int]:
     """Count one request for `key`. Returns (allowed, seconds until the window resets)."""
-    now = time.time()
+    now = _now()
     window_index = int(now // window_seconds)
     redis_key = f"rl:{key}:{window_index}"
     pipe = get_redis().pipeline()
