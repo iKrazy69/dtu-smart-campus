@@ -5,14 +5,19 @@ email "outbox" entry (email_status = pending); emails are sent by Celery after
 the transaction commits (see app/tasks).
 """
 
+import logging
 import uuid
 
-from sqlalchemy import func, select, update
+from sqlalchemy import event, func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.errors import NotFound
 from app.models import Notification
 from app.utils.time import utcnow
+
+logger = logging.getLogger(__name__)
+
+_PENDING_KEY = "notifications_to_email"
 
 
 def notify(
@@ -80,3 +85,42 @@ def mark_all_read(db: Session, user_id: uuid.UUID) -> int:
     )
     db.commit()
     return result.rowcount or 0
+
+
+# ---------------------------------------------------------------- email dispatch
+#
+# Emails are queued only AFTER the transaction commits. If we queued them
+# earlier and the transaction then failed, users would get emails about
+# bookings that do not exist. If Redis is down at that moment, the row simply
+# stays email_status = "pending" and the retry job sends it later.
+
+
+@event.listens_for(Session, "after_flush")
+def _collect_new_notifications(session: Session, _context: object) -> None:
+    new_ids = [obj.id for obj in session.new if isinstance(obj, Notification)]
+    if new_ids:
+        session.info.setdefault(_PENDING_KEY, []).extend(new_ids)
+
+
+@event.listens_for(Session, "after_commit")
+def _queue_emails_after_commit(session: Session) -> None:
+    ids = session.info.pop(_PENDING_KEY, [])
+    if ids:
+        enqueue_emails(ids)
+
+
+@event.listens_for(Session, "after_rollback")
+def _forget_on_rollback(session: Session) -> None:
+    session.info.pop(_PENDING_KEY, None)
+
+
+def enqueue_emails(ids: list[uuid.UUID]) -> None:
+    from app.tasks.email import send_notification_email
+
+    for notification_id in ids:
+        try:
+            send_notification_email.delay(str(notification_id))
+        except Exception:
+            logger.warning(
+                "Could not queue email for %s; the retry job will send it", notification_id
+            )

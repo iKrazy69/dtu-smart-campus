@@ -449,8 +449,10 @@ def review_booking(
 
 
 def _after_slot_freed(db: Session, tenant_id: uuid.UUID, resource_id: uuid.UUID) -> None:
-    """Hook: a slot became free. The waitlist (Phase 7) offers it to the next person here."""
-    return None
+    """A slot became free: offer it to the next person on the waitlist."""
+    from app.services import waitlist
+
+    waitlist.process_resource(db, tenant_id, resource_id)
 
 
 def list_my_bookings(

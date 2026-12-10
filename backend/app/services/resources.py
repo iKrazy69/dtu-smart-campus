@@ -492,6 +492,10 @@ def delete_block(
         ip=ip,
     )
     db.commit()
+    # The freed period may let someone on the waitlist in.
+    from app.services import waitlist
+
+    waitlist.process_resource(db, resource.tenant_id, resource.id)
     return block
 
 
