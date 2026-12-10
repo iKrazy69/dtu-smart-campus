@@ -12,8 +12,9 @@ A multi-role web platform for booking shared university resources (classrooms, s
 | 1 – Backend foundations (config, DB session, errors, health checks) | Done |
 | 2 – Database schema and migrations | Done |
 | 3 – Authentication, roles, user management | Done |
-| 4 – Resources and categories | Next |
-| 5–11 – Booking engine, frontend, waitlist/QR/notifications/analytics, hardening, Docker/CI, deployment, load test | Not started |
+| 4 – Resources, categories, schedules, blocks, policies | Done |
+| 5 – Availability and booking engine | Next |
+| 6–11 – Frontend, waitlist/QR/notifications/analytics, hardening, Docker/CI, deployment, load test | Not started |
 
 There is no frontend yet. The API can be explored at `http://localhost:8000/docs` once the backend is running.
 
@@ -70,4 +71,4 @@ uv run pytest
 
 - [Project overview and architecture](docs/00-overview.md)
 - [Database design and ER diagram](docs/database.md)
-- Learning notes: [Phase 1](docs/learning/phase-1.md) · [Phase 2](docs/learning/phase-2.md) · [Phase 3](docs/learning/phase-3.md)
+- Learning notes: [Phase 1](docs/learning/phase-1.md) · [Phase 2](docs/learning/phase-2.md) · [Phase 3](docs/learning/phase-3.md) · [Phase 4](docs/learning/phase-4.md)

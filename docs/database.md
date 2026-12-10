@@ -212,6 +212,8 @@ The schema is in third normal form (3NF): each fact lives in one place. Role nam
 
 "Check for overlap, then insert" has a gap between the check and the insert. Two requests can both check, both see nothing, and both insert (a race condition). The exclusion constraint closes that gap: PostgreSQL checks and inserts as one atomic step, and when two transactions collide, one waits for the other and then fails with error `23P01` (`exclusion_violation`). The test `test_simultaneous_conflicting_inserts_only_one_wins` starts 20 threads that insert the same slot at the same moment and checks that exactly one succeeds.
 
+A real observation from that test: when many raw inserts race with no other locking, PostgreSQL sometimes resolves two waiting inserts by aborting one with a **deadlock** error (`40P01`) instead of `23P01`. Correctness is unchanged (still exactly one row), but deadlock detection waits about a second first. That is why the booking service also takes a row lock on the resource (`SELECT ... FOR UPDATE`) before inserting: requests for the same resource queue up one by one, and the constraint stays as the final safety net.
+
 ## Indexes
 
 Besides the indexes created by primary keys, unique constraints and the GiST exclusion constraints:

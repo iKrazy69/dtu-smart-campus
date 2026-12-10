@@ -12,7 +12,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from psycopg import errors as pg_errors
 from sqlalchemy import select, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from app.core.permissions import ROLE_NAMES, ROLE_PERMISSIONS
 from app.db.session import engine
@@ -48,7 +48,7 @@ def insert_booking(**params):
         conn.execute(INSERT_BOOKING, params)
 
 
-def sqlstate(exc: IntegrityError) -> str | None:
+def sqlstate(exc: DBAPIError) -> str | None:
     return getattr(exc.orig, "sqlstate", None)
 
 
@@ -154,7 +154,13 @@ def test_booking_cannot_mix_tenants(world):
 
 
 def test_simultaneous_conflicting_inserts_only_one_wins(world):
-    """Twenty threads insert the same slot at the same instant. Exactly one succeeds."""
+    """Twenty threads insert the same slot at the same instant. Exactly one succeeds.
+
+    Without any application lock, PostgreSQL rejects the losers either with an
+    exclusion violation (23P01) or, when two waiting inserts block each other,
+    by aborting one as a deadlock (40P01). Either way only one row is saved.
+    The booking service avoids the deadlock path by locking the resource row first.
+    """
     t, r = world["tenant"], world["resource"]
     users = [make_user(world["db"], t) for _ in range(20)]
     barrier = threading.Barrier(len(users))
@@ -169,8 +175,8 @@ def test_simultaneous_conflicting_inserts_only_one_wins(world):
                 with conn.begin():
                     conn.execute(INSERT_BOOKING, params)
                 outcome = "ok"
-            except IntegrityError as exc:
-                outcome = sqlstate(exc) or "integrity"
+            except DBAPIError as exc:
+                outcome = sqlstate(exc) or "db-error"
         with lock:
             results.append(outcome)
 
@@ -181,7 +187,7 @@ def test_simultaneous_conflicting_inserts_only_one_wins(world):
         thread.join()
 
     assert results.count("ok") == 1
-    assert results.count("23P01") == len(users) - 1
+    assert all(r in ("ok", "23P01", "40P01") for r in results), results
     with engine.connect() as conn:
         count = conn.scalar(
             text("SELECT count(*) FROM bookings WHERE resource_id = :r"), {"r": r.id}

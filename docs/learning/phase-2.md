@@ -79,6 +79,8 @@ EXCLUDE USING gist (resource_id WITH =, period WITH &&)
 
 When two transactions try to insert overlapping bookings at the same time, PostgreSQL makes the second one wait for the first. If the first commits, the second fails with SQLSTATE `23P01`. The booking service (Phase 5) will turn that into a `409 Conflict`.
 
+Under heavy racing with no other lock, PostgreSQL may instead abort one of two waiting inserts as a deadlock (`40P01`). Still only one booking is saved. The booking service (Phase 5) avoids this by locking the resource row first, so requests for one resource queue up.
+
 ## 4. Tenant isolation inside the database
 
 `bookings` has `FOREIGN KEY (tenant_id, resource_id) REFERENCES resources (tenant_id, id)`. A plain `resource_id` foreign key would only check that the resource exists. The composite key also checks it belongs to the same tenant as the booking. The same pattern is used for users, categories, managers, waitlist, check-ins and notifications. Even a bug in Python code cannot create a booking that mixes two universities.

@@ -73,3 +73,42 @@ def auth_headers(client: TestClient, tenant: Tenant, user: User) -> dict[str, st
     response = login(client, tenant, user)
     assert response.status_code == 200, response.text
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
+
+
+def make_booking(
+    db: Session,
+    tenant: Tenant,
+    resource: Resource,
+    user: User,
+    start,
+    end,
+    status: str = "confirmed",
+    buffer_minutes: int = 0,
+):
+    from datetime import timedelta
+
+    from app.models import Booking
+
+    booking = Booking(
+        tenant_id=tenant.id,
+        resource_id=resource.id,
+        user_id=user.id,
+        start_at=start,
+        end_at=end,
+        buffer_end_at=end + timedelta(minutes=buffer_minutes),
+        purpose="Test booking",
+        status=status,
+        checkin_token=uuid.uuid4().hex if status == "confirmed" else None,
+    )
+    db.add(booking)
+    db.commit()
+    return booking
+
+
+def assign_manager(db: Session, resource: Resource, manager: User) -> None:
+    from app.models import ResourceManager
+
+    db.add(
+        ResourceManager(resource_id=resource.id, user_id=manager.id, tenant_id=resource.tenant_id)
+    )
+    db.commit()
