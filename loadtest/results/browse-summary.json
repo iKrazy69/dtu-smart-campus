@@ -1,0 +1,188 @@
+{
+    "metrics": {
+        "vus": {
+            "value": 1,
+            "min": 0,
+            "max": 50
+        },
+        "http_req_duration{expected_response:true}": {
+            "max": 946.719926,
+            "p(90)": 96.37567650000007,
+            "p(95)": 143.75515425000003,
+            "avg": 42.944180120916286,
+            "min": 3.310074,
+            "med": 23.042143
+        },
+        "http_req_duration": {
+            "avg": 42.944180120916286,
+            "min": 3.310074,
+            "med": 23.042143,
+            "max": 946.719926,
+            "p(90)": 96.37567650000007,
+            "p(95)": 143.75515425000003,
+            "thresholds": {
+                "p(95)<500": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 11264,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_waiting": {
+            "avg": 42.17974825177567,
+            "min": 3.209706,
+            "med": 22.637731,
+            "max": 945.746772,
+            "p(90)": 94.70325870000005,
+            "p(95)": 141.36456715
+        },
+        "data_received": {
+            "count": 33860800,
+            "rate": 223941.0736783179
+        },
+        "iterations": {
+            "count": 2815,
+            "rate": 18.61722470834903
+        },
+        "http_req_blocked": {
+            "avg": 0.00816187819602275,
+            "min": 0.000785,
+            "med": 0.00393,
+            "max": 1.336723,
+            "p(90)": 0.006756,
+            "p(95)": 0.008037500000000003
+        },
+        "vus_max": {
+            "value": 50,
+            "min": 50,
+            "max": 50
+        },
+        "iteration_duration": {
+            "avg": 1696.6435944653626,
+            "min": 537.69215,
+            "med": 1698.760132,
+            "max": 4062.561047,
+            "p(90)": 2489.9411562,
+            "p(95)": 2572.4484616
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.001480552645596591,
+            "min": 0,
+            "med": 0,
+            "max": 1.218037
+        },
+        "checks": {
+            "passes": 11263,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 5152911,
+            "rate": 34079.18365510604
+        },
+        "http_reqs": {
+            "count": 11264,
+            "rate": 74.4953531491451
+        },
+        "http_req_sending": {
+            "avg": 0.02841530202414785,
+            "min": 0.003071,
+            "med": 0.014392499999999999,
+            "max": 4.754684,
+            "p(90)": 0.04013150000000001,
+            "p(95)": 0.06546275000000003
+        },
+        "http_req_receiving": {
+            "avg": 0.7360165671164782,
+            "min": 0.011825,
+            "med": 0.196877,
+            "max": 49.736829,
+            "p(90)": 1.623645300000001,
+            "p(95)": 3.1453449500000006
+        }
+    },
+    "setup_data": {
+        "resourceIds": [
+            "afdb8591-4127-4d23-a23f-c449d97e504e",
+            "68fdabe4-2d06-4d6e-93d1-23cfc07565c9",
+            "61f83291-ed12-4f36-9b65-269e7ffe93e0",
+            "983e825f-380b-481e-915f-e93695a7fef8",
+            "654290c2-e256-4cbf-a22c-5dea85cd440f",
+            "e1db0a54-11e3-4b4e-81c8-43414888ffd1",
+            "f8cdee7f-3005-424e-bb8e-87ae22cfbb98",
+            "c469672b-a47b-4d2f-962e-df843318316d",
+            "0c273bc5-1f00-4ed1-b657-536eaf3e327f"
+        ],
+        "tokens": [
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMTYxZGI3NS1jMGQ2LTQ1NmItODNmYi1iOWNkNWJiMGIyNzQiLCJ0aWQiOiJkNTRhNGU2MS03ZjliLTQ0NjQtOWVlZS1iNzQ4OGNmNzk5YzUiLCJyb2xlIjoic3R1ZGVudCIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTY5MzU5MDcsImV4cCI6MTc5NjkzNjgwN30.uyQ_zKHqzNLCgjfQPG_rmnFczcsh5tdKuSNUBN8iY7k",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmNzBlMWQ2YS0wNWI1LTRkMzQtYTI4YS04ODFkZmUyNmNjNjAiLCJ0aWQiOiJkNTRhNGU2MS03ZjliLTQ0NjQtOWVlZS1iNzQ4OGNmNzk5YzUiLCJyb2xlIjoic3R1ZGVudCIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTY5MzU5MDcsImV4cCI6MTc5NjkzNjgwN30.NgFHcMYydlLHzY1xQtG71kiwMygH8hQMaSSpkGxk0p4",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxOWJlMjgxZS1mYTVhLTQxM2EtOTZiYS1lODM5Yjc4OTdkMDUiLCJ0aWQiOiJkNTRhNGU2MS03ZjliLTQ0NjQtOWVlZS1iNzQ4OGNmNzk5YzUiLCJyb2xlIjoic3R1ZGVudCIsInR5cGUiOiJhY2Nlc3MiLCJpYXQiOjE3OTY5MzU5MDcsImV4cCI6MTc5NjkzNjgwN30.A_OpXFsP4su0-Z91kQ7ksdAsEZC5gkNmxOwp_05JfD4"
+        ]
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "login 200": {
+                        "passes": 3,
+                        "fails": 0,
+                        "name": "login 200",
+                        "path": "::setup::login 200",
+                        "id": "647055af8ffe21e58084ae4b140cdda0"
+                    }
+                }
+            }
+        },
+        "checks": {
+            "resources 200": {
+                "name": "resources 200",
+                "path": "::resources 200",
+                "id": "e527b0bb4ab55e817d9dde9aec54b07d",
+                "passes": 2815,
+                "fails": 0
+            },
+            "availability 200": {
+                "id": "2533e733852d579adfcb4a6459b0f879",
+                "passes": 2815,
+                "fails": 0,
+                "name": "availability 200",
+                "path": "::availability 200"
+            },
+            "my bookings 200": {
+                "id": "346951014ce1709c4cc2e5c2777ad592",
+                "passes": 2815,
+                "fails": 0,
+                "name": "my bookings 200",
+                "path": "::my bookings 200"
+            },
+            "unread 200": {
+                "name": "unread 200",
+                "path": "::unread 200",
+                "id": "f532c916b6d887c9edcb44b9f779a839",
+                "passes": 2815,
+                "fails": 0
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

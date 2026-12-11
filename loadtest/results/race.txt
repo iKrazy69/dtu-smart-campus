@@ -1,0 +1,43 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: booking_race.js
+        output: -
+     scenarios: (100.00%) 5 scenarios, 250 max VUs, 10m50s max duration (incl. graceful stop):
+              * round_0: 1 iterations for each of 50 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+              * round_1: 1 iterations for each of 50 VUs (maxDuration: 10m0s, startTime: 5s, gracefulStop: 30s)
+              * round_2: 1 iterations for each of 50 VUs (maxDuration: 10m0s, startTime: 10s, gracefulStop: 30s)
+              * round_3: 1 iterations for each of 50 VUs (maxDuration: 10m0s, startTime: 15s, gracefulStop: 30s)
+              * round_4: 1 iterations for each of 50 VUs (maxDuration: 10m0s, startTime: 20s, gracefulStop: 30s)
+time="2026-12-11T02:25:28+05:30" level=info msg="confirmed race bookings in the database: 5 (expected 5)" source=console
+  █ THRESHOLDS 
+    bookings_created
+    ✓ 'count==5' count=5
+    bookings_unexpected_status
+    ✓ 'count==0' count=0
+  █ TOTAL RESULTS 
+    checks_total.......: 251     12.161697/s
+    checks_succeeded...: 100.00% 251 out of 251
+    checks_failed......: 0.00%   0 out of 251
+    ✓ login 200
+    ✓ 201 or 409
+    CUSTOM
+    bookings_conflict..............: 245    11.870979/s
+    bookings_created...............: 5      0.242265/s
+    bookings_unexpected_status.....: 0      0/s
+    HTTP
+    http_req_duration..............: avg=388.51ms min=11.23ms med=407.45ms max=602.37ms p(90)=524.04ms p(95)=544.95ms
+      { expected_response:true }...: avg=170.89ms min=11.23ms med=133.78ms max=482.87ms p(90)=357.08ms p(95)=419.98ms
+    http_req_failed................: 96.83% 245 out of 253
+    http_reqs......................: 253    12.258602/s
+    EXECUTION
+    iteration_duration.............: avg=398.6ms  min=60.1ms  med=414.88ms max=605.54ms p(90)=528.33ms p(95)=550.11ms
+    iterations.....................: 250    12.113244/s
+    vus............................: 0      min=0          max=0  
+    vus_max........................: 250    min=250        max=250
+    NETWORK
+    data_received..................: 156 kB 7.6 kB/s
+    data_sent......................: 156 kB 7.5 kB/s

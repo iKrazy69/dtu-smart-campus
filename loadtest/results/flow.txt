@@ -1,0 +1,39 @@
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+     execution: local
+        script: booking_flow.js
+        output: -
+     scenarios: (100.00%) 1 scenario, 20 max VUs, 1m30s max duration (incl. graceful stop):
+              * book_and_cancel: 20 looping VUs for 1m0s (gracefulStop: 30s)
+  █ THRESHOLDS 
+    bookings_unexpected_status
+    ✓ 'count==0' count=0
+    http_req_duration{name:POST /bookings}
+    ✓ 'p(95)<800' p(95)=347.3ms
+  █ TOTAL RESULTS 
+    checks_total.......: 2219    36.56682/s
+    checks_succeeded...: 100.00% 2219 out of 2219
+    checks_failed......: 0.00%   0 out of 2219
+    ✓ login 200
+    ✓ cancel 200
+    CUSTOM
+    bookings_conflict..............: 10     0.16479/s
+    bookings_created...............: 2218   36.550341/s
+    bookings_unexpected_status.....: 0      0/s
+    HTTP
+    http_req_duration..............: avg=170.52ms min=5.07ms   med=158.78ms max=719.57ms p(90)=287.31ms p(95)=332.19ms
+      { expected_response:true }...: avg=170.61ms min=5.07ms   med=158.84ms max=719.57ms p(90)=287.31ms p(95)=332.22ms
+      { name:POST /bookings }......: avg=178.88ms min=12.11ms  med=166.33ms max=719.57ms p(90)=296.83ms p(95)=347.3ms 
+    http_req_failed................: 0.22%  10 out of 4456
+    http_reqs......................: 4456   73.430262/s
+    EXECUTION
+    iteration_duration.............: avg=542.14ms min=225.89ms med=532.31ms max=1.14s    p(90)=727.37ms p(95)=784.4ms 
+    iterations.....................: 2228   36.715131/s
+    vus............................: 20     min=20         max=20
+    vus_max........................: 20     min=20         max=20
+    NETWORK
+    data_received..................: 4.8 MB 79 kB/s
+    data_sent......................: 2.5 MB 41 kB/s
