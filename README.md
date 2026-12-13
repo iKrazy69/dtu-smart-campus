@@ -139,3 +139,28 @@ Prepared for a single VM with Docker Compose, Caddy (automatic HTTPS), nightly b
 | 11 – Load testing and documentation | Done |
 
 Learning notes for each phase (concepts, interview questions): [1](docs/learning/phase-1.md) · [2](docs/learning/phase-2.md) · [3](docs/learning/phase-3.md) · [4](docs/learning/phase-4.md) · [5](docs/learning/phase-5.md) · [6](docs/learning/phase-6.md) · [7](docs/learning/phase-7.md) · [8](docs/learning/phase-8.md) · [9](docs/learning/phase-9.md) · [10](docs/learning/phase-10.md) · [11](docs/learning/phase-11.md)
+
+## About this app
+
+### What it does
+
+Smart Campus lets students see when a classroom, seminar hall, lab, sports facility or piece of equipment is free and book it in a few clicks. Managers set opening hours, block time for maintenance and approve requests. Administrators manage users, resources and booking rules, and see how every space is used.
+
+### What it is for
+
+Universities often handle shared spaces through forms, spreadsheets and messages. That leads to double bookings, rooms held by people who never turn up, and nobody knowing what is actually free. This app replaces all of that with one place that keeps a reliable record of every booking.
+
+### Why use it
+
+- Two people can never hold the same slot.
+- Availability is always live, never an old copy.
+- Waitlists and automatic no-show release put idle rooms back to use.
+- Less admin work: approvals, reminders and reports are built in.
+- Each university's data is kept separate.
+
+## Author
+
+**Moksh Kumar**
+
+- Email: [mokshwastaken05@gmail.com](mailto:mokshwastaken05@gmail.com)
+- GitHub: [github.com/iKrazy69](https://github.com/iKrazy69)
