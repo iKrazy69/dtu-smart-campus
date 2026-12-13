@@ -37,6 +37,53 @@ export default function Landing() {
           ))}
         </div>
       </section>
+      <section className="border-t border-slate-200 bg-white" aria-labelledby="about-heading">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 id="about-heading" className="text-2xl font-semibold tracking-tight text-slate-900">About Smart Campus</h2>
+          <div className="mt-8 grid gap-8 lg:grid-cols-3">
+            <div>
+              <h3 className="font-semibold text-slate-900">What it does</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                Smart Campus lets students see when a classroom, seminar hall, lab, sports facility or piece of equipment is free and book it in a few clicks. Managers set opening hours, block time for maintenance and approve requests. Administrators manage users, resources and booking rules, and see how every space is used.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900">What it is for</h3>
+              <p className="mt-2 text-sm text-slate-600">
+                Universities often handle shared spaces through forms, spreadsheets and messages. That leads to double bookings, rooms held by people who never turn up, and nobody knowing what is actually free. This app replaces all of that with one place that keeps a reliable record of every booking.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-900">Why use it</h3>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600">
+                <li>Two people can never hold the same slot.</li>
+                <li>Availability is always live, never an old copy.</li>
+                <li>Waitlists and automatic no-show release put idle rooms back to use.</li>
+                <li>Less admin work: approvals, reminders and reports are built in.</li>
+                <li>Each university's data is kept separate.</li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-6">
+            <h3 className="font-semibold text-slate-900">Built by</h3>
+            <p className="mt-1 text-lg font-medium text-slate-900">Moksh Kumar</p>
+            <ul className="mt-3 space-y-1 text-sm text-slate-600">
+              <li>
+                Email:{' '}
+                <a className="font-medium text-brand-700 hover:underline" href="mailto:mokshwastaken05@gmail.com">
+                  mokshwastaken05@gmail.com
+                </a>
+              </li>
+              <li>
+                GitHub:{' '}
+                <a className="font-medium text-brand-700 hover:underline" href="https://github.com/iKrazy69" target="_blank" rel="noopener noreferrer">
+                  github.com/iKrazy69
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
